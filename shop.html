@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300&family=Geist:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #f9f8f6;
+      --white:   #ffffff;
+      --ink:     #181816;
+      --soft:    #acabA6;
+      --rule:    #ebebE7;
+      --hover:   #f2f1ee;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Geist', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Header ─── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 20px;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .brand i { font-style: italic; }
+
+    .header-right {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    /* ─── Page title ─── */
+    .page-head {
+      padding: 64px 48px 40px;
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+
+    .page-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .page-title i { font-style: italic; }
+
+    .page-count {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    /* ─── Grid ─── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ─── Card ─── */
+    .card {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      animation: fadeUp 0.5s ease forwards;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .card:hover { background: var(--hover); }
+
+    .card:nth-child(1)  { animation-delay: 0.04s }
+    .card:nth-child(2)  { animation-delay: 0.10s }
+    .card:nth-child(3)  { animation-delay: 0.16s }
+    .card:nth-child(4)  { animation-delay: 0.22s }
+    .card:nth-child(5)  { animation-delay: 0.28s }
+    .card:nth-child(6)  { animation-delay: 0.34s }
+    .card:nth-child(7)  { animation-delay: 0.40s }
+    .card:nth-child(8)  { animation-delay: 0.46s }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* image */
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--rule);
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.03);
+    }
+
+    /* info */
+    .card-info {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .card-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    .card-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .card-price {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .card-btn {
+      font-family: 'Geist', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: none;
+      border: 1px solid var(--ink);
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .card-btn:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      padding: 40px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 640px) {
+      header, .page-head, footer { padding-left: 20px; padding-right: 20px; }
+      .page-head { padding-top: 40px; padding-bottom: 28px; flex-direction: column; gap: 8px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 400px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><i>Your</i> Shop</div>
+  <div class="header-right">Free shipping over $75</div>
+</header>
+
+<div class="page-head">
+  <h1 class="page-title">All <i>Products</i></h1>
+  <span class="page-count" id="count"></span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  <p>© 2026 Your Shop</p>
+  <p>Made with care</p>
+</footer>
+
+<script>
+  // ── Edit this array with your own products ──
+  const products = [
+    {
+      name: "Ceramic Pour-Over",
+      label: "Kitchen",
+      price: "$54",
+      image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80"
+    },
+    {
+      name: "Linen Throw Blanket",
+      label: "Home",
+      price: "$89",
+      image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80"
+    },
+    {
+      name: "Beeswax Candle Set",
+      label: "Lifestyle",
+      price: "$36",
+      image: "https://images.unsplash.com/photo-1603905625988-c36d1c6e5916?w=600&q=80"
+    },
+    {
+      name: "Oak Serving Board",
+      label: "Kitchen",
+      price: "$78",
+      image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80"
+    },
+    {
+      name: "Merino Wool Scarf",
+      label: "Fashion",
+      price: "$120",
+      image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80"
+    },
+    {
+      name: "Stone Diffuser",
+      label: "Wellness",
+      price: "$44",
+      image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80"
+    }
+  ];
+
+  // ── Render ──
+  const grid  = document.getElementById('grid');
+  const count = document.getElementById('count');
+  count.textContent = products.length + ' items';
+
+  products.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-img">
+        <img src="${p.image}" alt="${p.name}" loading="lazy"/>
+      </div>
+      <div class="card-info">
+        <div class="card-label">${p.label}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-footer">
+          <div class="card-price">${p.price}</div>
+          <button class="card-btn">Add to bag</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
